@@ -1,0 +1,25 @@
+# data and large artefacts
+data/images/
+data/masks/
+*.tar.gz
+*.pgm
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# results (keep the example + the directory, ignore full runs)
+results/*
+!results/.gitkeep
+!results/per_image_results.example.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

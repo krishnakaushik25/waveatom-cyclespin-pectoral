@@ -1,0 +1,39 @@
+# Experimental configuration (mirrors Table 1 of the paper).
+# Edit here; run_all.py reads this file. All randomness is seeded for exact reproducibility.
+
+seed: 12345                      # global noise seed (record this in the Code Availability statement)
+
+dataset:
+  images_dir: data/images        # mini-MIAS PGM/PNG files (see scripts/download_mias.py)
+  masks_dir:  data/masks         # Aliniya et al. [25] pectoral ground-truth masks
+  n_images:   322
+
+noise:                           # Section 3.2 operating point
+  sigma:   20                    # Gaussian std-dev on 0-255
+  density: 0.10                  # salt-and-pepper impulse density d
+
+denoiser:                        # Section 3.3
+  beta:   1.0                    # exponential-shrinkage transition parameter
+  shifts: 4                      # R; cycle-spin set has |S| = R*R = 16 shifts
+  shrinkage: exponential         # exponential | soft | hard | garrote | scad | sigmoid
+  transform:
+    backend: wavelet             # 'waveatom' (MATLAB toolbox) or 'wavelet' (PyWavelets fallback)
+    wavelet: db4                 # used when backend == wavelet
+    level:   4                   # J, decomposition depth
+    # --- wave-atom toolbox provenance (fill in when backend == waveatom) ---
+    # waveatom_toolbox: "Demanet-Ying WaveAtom MATLAB toolbox, version <X.Y> (waveatom.org)"
+
+segmentation:                    # Section 3.4 (Table 1)
+  detector: hybrid               # hybrid | mser | hough
+  mser:  {delta: 5, min_area: 1000, max_area: 50000, max_variation: 0.25}
+  hough: {canny: [50, 150], theta_range: [15, 75], votes: 80}
+
+# Experiment grids reproduced by run_all.py
+sweeps:
+  noise_sigma:   [10, 20, 30, 40]
+  noise_density: [0.05, 0.10, 0.15, 0.20]
+  beta:          [0.5, 1.0, 1.5, 2.0]
+  level:         [3, 4, 5]
+  shifts:        [2, 3, 4, 5, 6]          # |S| = 4, 9, 16, 25, 36
+  shrinkage_ablation: [soft, garrote, scad, sigmoid, exponential]
+  transform_ablation: [wavelet, curvelet, waveatom]

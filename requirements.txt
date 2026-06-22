@@ -1,0 +1,13 @@
+# Pinned for reproducibility (the wavelet back-end runs everything; MATLAB is optional).
+numpy==1.26.4
+scipy==1.13.1
+PyWavelets==1.6.0
+scikit-image==0.24.0
+opencv-python==4.10.0.84
+pandas==2.2.2
+matplotlib==3.9.2
+PyYAML==6.0.2
+pytest==8.3.2
+Pillow==10.4.0
+# Optional, for the wave-atom transform back-end (the paper's method):
+#   MATLAB R2023a+ with the MATLAB Engine API for Python, and the Demanet-Ying WaveAtom toolbox.

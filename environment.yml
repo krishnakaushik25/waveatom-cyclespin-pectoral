@@ -1,0 +1,16 @@
+name: waveatom-cyclespin
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - scipy=1.13
+  - pywavelets=1.6
+  - scikit-image=0.24
+  - pandas=2.2
+  - matplotlib=3.9
+  - pyyaml=6.0
+  - pytest=8.3
+  - pillow=10.4
+  - pip
+  - pip:
+      - opencv-python==4.10.0.84
