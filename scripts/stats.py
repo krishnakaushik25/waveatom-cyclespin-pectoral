@@ -29,7 +29,8 @@ def main(path):
     df = pd.read_csv(path)
     if "proposed" not in df.columns:
         sys.exit("CSV must contain a 'proposed' column of per-image Dice.")
-    others = [c for c in df.columns if c != "proposed"]
+    numeric = df.select_dtypes("number").columns          # ignore id / label columns
+    others = [c for c in numeric if c != "proposed"]
     raw = [wilcoxon(df["proposed"], df[c]).pvalue for c in others]
     adj = holm_bonferroni(raw)
     print(f"{'comparison':<34}{'raw p':>12}{'adj p (Holm)':>16}{'sig?':>7}")
